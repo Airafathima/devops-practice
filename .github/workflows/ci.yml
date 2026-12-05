@@ -1,0 +1,15 @@
+name: My First CI Workflow
+
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display message
+        run: echo "GitHub Actions workflow is running"
+
+      - name: Check Linux
+        run: uname -a
