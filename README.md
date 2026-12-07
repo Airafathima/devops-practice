@@ -33,11 +33,8 @@ devops-practice/
 ## Run the Application Locally
 
 Build the Docker image:
+
 ```bash
 docker build -t aira-devops-web:1.0 .
 docker run -d --name devops-web -p 8081:80 aira-devops-web:1.0
 ```
-
-The final three backticks close the code block. Then save `README.md`.
-
-**Next:** We can check the README on GitHub after saving and pushing it.
