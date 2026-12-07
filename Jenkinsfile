@@ -1,23 +1,34 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Building application'
+                sh 'docker build -t aira-devops-web:1.0 .'
             }
         }
 
-        stage('Test') {
+        stage('Test Image') {
             steps {
-                echo 'Testing application'
+                sh 'docker image inspect aira-devops-web:1.0'
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy Container') {
             steps {
-                echo 'Deploying application'
+                sh '''
+                    docker rm -f devops-web || true
+                    docker run -d --name devops-web -p 8081:80 aira-devops-web:1.0
+                '''
+            }
+        }
+
+        stage('Verify Application') {
+            steps {
+                sh 'curl --fail http://localhost:8081'
             }
         }
     }
 }
+
