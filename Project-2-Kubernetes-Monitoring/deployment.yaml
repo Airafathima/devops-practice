@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aira-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aira-web
+  template:
+    metadata:
+      labels:
+        app: aira-web
+    spec:
+      containers:
+        - name: web
+          image: aira-devops-web:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
