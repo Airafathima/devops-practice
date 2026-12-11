@@ -83,3 +83,7 @@ Prometheus is used as the data source for monitoring Kubernetes metrics.
 - Installing monitoring tools using Helm.
 - Querying Kubernetes metrics with PromQL.
 - Creating Grafana monitoring dashboards.
+
+## Grafana Dashboard Screenshot
+
+![Kubernetes Monitoring Dashboard](Grafana-dashboard.png)
